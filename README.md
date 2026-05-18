@@ -46,7 +46,15 @@ pdf-converter/
 
 ## 🚀 Quick Start
 
+```
+Git Repositories
+
+- Backend :- https://github.com/meet-ghodasara-26/pdf-maker-backend.git
+- Frontend :- https://github.com/meet-ghodasara-26/pdf-maker-frontend.git
+```
+
 ### Prerequisites
+
 - Node.js 18+
 - npm 9+
 
@@ -78,6 +86,7 @@ ALLOWED_ORIGINS=http://localhost:3000
 ### 3. Run Development Servers
 
 **Backend** (Terminal 1):
+
 ```bash
 cd backend
 npm run dev        # nodemon hot-reload
@@ -86,6 +95,7 @@ npm start          # plain node
 ```
 
 **Frontend** (Terminal 2):
+
 ```bash
 cd frontend
 npm start
@@ -103,6 +113,7 @@ docker-compose up --build
 ```
 
 Services:
+
 - Frontend: http://localhost:3000
 - Backend: http://localhost:5000
 
@@ -111,22 +122,31 @@ Services:
 ## 📡 API Reference
 
 ### `GET /health`
+
 Health check.
 
 **Response:**
+
 ```json
-{ "success": true, "message": "PDF Converter API is running", "timestamp": "..." }
+{
+  "success": true,
+  "message": "PDF Converter API is running",
+  "timestamp": "..."
+}
 ```
 
 ---
 
 ### `POST /api/pdf/convert`
+
 Convert a single file to PDF.
 
 **Request:** `multipart/form-data`
+
 - `file` — the file to convert
 
 **Response:**
+
 - `200 OK` — `application/pdf` binary download
 - `400` — validation error JSON
 - `413` — file too large JSON
@@ -135,31 +155,35 @@ Convert a single file to PDF.
 ---
 
 ### `POST /api/pdf/convert-multiple`
+
 Convert up to 10 files. Returns single PDF or ZIP archive.
 
 **Request:** `multipart/form-data`
+
 - `files[]` — array of files (max 10)
 
 **Response:**
+
 - `200 OK` — `application/pdf` or `application/zip`
 
 ---
 
 ### `GET /api/pdf/supported-formats`
+
 List all supported input formats.
 
 ---
 
 ## ✅ Supported Input Formats
 
-| Format | Extensions |
-|--------|-----------|
-| Images | `.jpg .jpeg .png .webp .gif .bmp` |
-| Word   | `.docx .doc` |
-| Excel  | `.xlsx .xls` |
-| PowerPoint | `.pptx .ppt` |
-| Text / CSV | `.txt .csv` |
-| HTML   | `.html .htm` |
+| Format     | Extensions                        |
+| ---------- | --------------------------------- |
+| Images     | `.jpg .jpeg .png .webp .gif .bmp` |
+| Word       | `.docx .doc`                      |
+| Excel      | `.xlsx .xls`                      |
+| PowerPoint | `.pptx .ppt`                      |
+| Text / CSV | `.txt .csv`                       |
+| HTML       | `.html .htm`                      |
 
 ---
 
@@ -185,8 +209,8 @@ try {
 } catch (error) {
   // return error JSON
 } finally {
-  await safeDeleteFile(uploadedFile.path);   // original upload
-  await safeDeleteFile(generatedPdfPath);    // converted PDF
+  await safeDeleteFile(uploadedFile.path); // original upload
+  await safeDeleteFile(generatedPdfPath); // converted PDF
 }
 ```
 
@@ -210,24 +234,26 @@ A 5-second delay is used so `res.sendFile()` can complete streaming before the f
 ## 📦 Key Dependencies
 
 ### Backend
-| Package | Purpose |
-|---------|---------|
-| `express` | HTTP server |
-| `multer` | File upload handling |
-| `pdfkit` | PDF generation |
-| `sharp` | Image processing |
-| `mammoth` | DOCX text extraction |
-| `xlsx` | Excel/PPTX parsing |
-| `adm-zip` | PPTX ZIP extraction |
-| `archiver` | ZIP creation for multi-file |
-| `uuid` | Unique filenames |
-| `sanitize-filename` | Filename security |
-| `dotenv` | Environment config |
+
+| Package             | Purpose                     |
+| ------------------- | --------------------------- |
+| `express`           | HTTP server                 |
+| `multer`            | File upload handling        |
+| `pdfkit`            | PDF generation              |
+| `sharp`             | Image processing            |
+| `mammoth`           | DOCX text extraction        |
+| `xlsx`              | Excel/PPTX parsing          |
+| `adm-zip`           | PPTX ZIP extraction         |
+| `archiver`          | ZIP creation for multi-file |
+| `uuid`              | Unique filenames            |
+| `sanitize-filename` | Filename security           |
+| `dotenv`            | Environment config          |
 
 ### Frontend
-| Package | Purpose |
-|---------|---------|
-| `react` | UI framework |
+
+| Package | Purpose                   |
+| ------- | ------------------------- |
+| `react` | UI framework              |
 | `axios` | HTTP client with progress |
 
 ---
